@@ -1,0 +1,49 @@
+{
+  "actions": {
+    "project": {
+      "label": "Start a project"
+    },
+    "work": {
+      "label": "Explore our work",
+      "cursorLabel": "View portfolio"
+    }
+  },
+  "eyebrow": {
+    "messages": [
+      "Design & technology company",
+      "Building what's next.",
+      "Your partner in digital innovation."
+    ],
+    "pauseLabel": "Pause message rotation"
+  },
+  "showcaseLabel": "View work",
+  "backLabel": "Back to description",
+  "headline": {
+    "opening": "Engineering digital",
+    "lead": "solutions",
+    "action": "that empower",
+    "subject": "businesses",
+    "emphasis": "to build, scale, and evolve."
+  },
+  "description": {
+    "opening": "From ",
+    "links": {
+      "custom-software": {
+        "before": "",
+        "label": "custom software",
+        "cursorLabel": "Explore software"
+      },
+      "web-mobile-apps": {
+        "before": " and ",
+        "label": "web & mobile apps",
+        "cursorLabel": "Explore web & mobile"
+      },
+      "ai-automation": {
+        "before": " to ",
+        "label": "AI & automation",
+        "cursorLabel": "Explore AI & automation"
+      }
+    },
+    "ending": " — built around your business."
+  }
+}

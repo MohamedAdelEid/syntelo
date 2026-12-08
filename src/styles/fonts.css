@@ -1,0 +1,88 @@
+/*
+ * Font registration only. Typography selection lives in tokens.css.
+ * Files are compiled by the build into hashed assets; none are served from
+ * public/ (the Thmanyah license forbids offering standalone font downloads).
+ */
+
+/* English: Geist, variable weight 100-900 (SIL OFL 1.1). */
+@font-face {
+  font-family: "Geist";
+  src: url("../assets/fonts/en/geist/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("../assets/fonts/en/geist/Geist-Italic-Variable.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Arabic: Thmanyah Sans, static weights, no italic (thmanyah Font License). */
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("../assets/fonts/ar/thmanyah-sans/thmanyahsans-Light.woff2")
+    format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("../assets/fonts/ar/thmanyah-sans/thmanyahsans-Regular.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("../assets/fonts/ar/thmanyah-sans/thmanyahsans-Medium.woff2")
+    format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("../assets/fonts/ar/thmanyah-sans/thmanyahsans-Bold.woff2")
+    format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("../assets/fonts/ar/thmanyah-sans/thmanyahsans-Black.woff2")
+    format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Local fallbacks sized to each family, to limit reflow when it swaps in. */
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial");
+  size-adjust: 105.35%;
+  ascent-override: 95.4%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Thmanyah Fallback";
+  src: local("Tahoma");
+  size-adjust: 98.47%;
+  ascent-override: 101.56%;
+  descent-override: 25.39%;
+  line-gap-override: 0%;
+}

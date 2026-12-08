@@ -1,0 +1,51 @@
+/* Resolve the stagger on each letter, where --start is defined. */
+@theme inline {
+  --animate-theme-icon: theme-icon 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes theme-icon {
+    from {
+      opacity: 0;
+      transform: rotate(-24deg) scale(0.76);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(0) scale(1);
+    }
+  }
+  --animate-wordmark-arrive: wordmark-arrive 410ms cubic-bezier(0.16, 1, 0.3, 1)
+    var(--start) both;
+  --animate-wordmark-depart: wordmark-depart 240ms ease-in-out 690ms both;
+
+  @keyframes wordmark-arrive {
+    from {
+      clip-path: inset(0 100% 0 0);
+      transform: translateX(18px);
+    }
+    to {
+      clip-path: inset(0);
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes wordmark-depart {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+}
+
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

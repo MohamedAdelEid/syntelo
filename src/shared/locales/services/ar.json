@@ -1,0 +1,11 @@
+{
+  "label": "الخدمات",
+  "names": {
+    "software-engineering": "هندسة البرمجيات",
+    "web-development": "تطوير الويب",
+    "mobile-development": "تطوير تطبيقات الجوال",
+    "ui-ux-design": "تصميم واجهات وتجربة المستخدم",
+    "ai-automation": "الذكاء الاصطناعي والأتمتة",
+    "cloud-devops": "الحوسبة السحابية وعمليات التطوير"
+  }
+}

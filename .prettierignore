@@ -1,0 +1,10 @@
+.next
+node_modules
+pnpm-lock.yaml
+test-results
+playwright-report
+next-env.d.ts
+AGENTS.md
+.claude
+skills-lock.json
+syntelo-hero-illustration*

@@ -1,0 +1,49 @@
+{
+  "actions": {
+    "project": {
+      "label": "ابدأ مشروعًا"
+    },
+    "work": {
+      "label": "استكشف أعمالنا",
+      "cursorLabel": "عرض الأعمال"
+    }
+  },
+  "eyebrow": {
+    "messages": [
+      "شركة تصميم وتقنية",
+      "نبني ما هو قادم.",
+      "شريكك في الابتكار الرقمي."
+    ],
+    "pauseLabel": "إيقاف تدوير الرسائل مؤقتًا"
+  },
+  "showcaseLabel": "عرض الأعمال",
+  "backLabel": "العودة إلى الوصف",
+  "headline": {
+    "opening": "نهندس حلولًا",
+    "lead": "رقمية",
+    "action": "تمكّن",
+    "subject": "الشركات من",
+    "emphasis": "البناء والتوسع والتطور."
+  },
+  "description": {
+    "opening": "من ",
+    "links": {
+      "custom-software": {
+        "before": "",
+        "label": "البرمجيات المخصصة",
+        "cursorLabel": "استكشف البرمجيات"
+      },
+      "web-mobile-apps": {
+        "before": " و",
+        "label": "تطبيقات الويب والجوال",
+        "cursorLabel": "استكشف تطبيقات الويب والجوال"
+      },
+      "ai-automation": {
+        "before": " إلى ",
+        "label": "الذكاء الاصطناعي والأتمتة",
+        "cursorLabel": "استكشف الذكاء الاصطناعي والأتمتة"
+      }
+    },
+    "ending": " — حلول نصمّمها لتناسب أعمالك."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "label": "Services",
+  "names": {
+    "software-engineering": "Software Engineering",
+    "web-development": "Web Development",
+    "mobile-development": "Mobile Development",
+    "ui-ux-design": "UI/UX Design",
+    "ai-automation": "AI & Automation",
+    "cloud-devops": "Cloud & DevOps"
+  }
+}

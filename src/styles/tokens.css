@@ -1,0 +1,288 @@
+/*
+ * Single source of truth for design tokens.
+ * Values are neutral placeholders used to validate the technical setup;
+ * Syntelo's visual identity is defined in Phase 02.
+ */
+
+:root {
+  --brand-navy: #0f2c34;
+  --brand-teal: #2bb4a4;
+  --brand-teal-hover: color-mix(
+    in srgb,
+    var(--brand-teal) 88%,
+    var(--brand-navy)
+  );
+  --service-link-border: color-mix(
+    in oklab,
+    var(--foreground) 42%,
+    var(--background)
+  );
+  --cursor-fill: #12171c;
+  --cursor-outline: #fff;
+  --cursor-shadow: rgb(0 0 0 / 25%);
+  --cursor-ink: #fff;
+  --background: #efefef;
+  --header-surface: #fff;
+  --foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.45 0 0);
+  --eyebrow-background: color-mix(
+    in oklab,
+    var(--foreground) 6%,
+    var(--background)
+  );
+  --hero-illustration-ink: var(--brand-navy);
+  --hero-illustration-accent: var(--brand-teal);
+  --hero-illustration-focus: var(--brand-navy);
+  --border: oklch(0.922 0 0);
+  --scrollbar-thumb: color-mix(
+    in srgb,
+    var(--foreground) 43%,
+    var(--background)
+  );
+  --scrollbar-thumb-hover: color-mix(
+    in srgb,
+    var(--foreground) 62%,
+    var(--background)
+  );
+  --hero-action-primary-top: color-mix(
+    in srgb,
+    var(--brand-teal) 91%,
+    var(--hero-action-primary-light)
+  );
+  --hero-action-primary-light: var(--background);
+  --hero-action-primary-bottom: color-mix(
+    in srgb,
+    var(--brand-teal) 95%,
+    var(--brand-navy)
+  );
+  --hero-action-primary-press: var(--brand-teal-hover);
+  --hero-action-secondary: color-mix(
+    in oklab,
+    var(--foreground) 6%,
+    var(--background)
+  );
+  --hero-action-secondary-hover: color-mix(
+    in oklab,
+    var(--foreground) 10%,
+    var(--background)
+  );
+  --hero-action-secondary-press: color-mix(
+    in oklab,
+    var(--foreground) 15%,
+    var(--background)
+  );
+  --hero-action-focus: var(--brand-navy);
+  --hero-action-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* System Board: brand actions, headline ink and eyebrow surface. */
+  --board-cta-light: color-mix(in oklab, var(--brand-teal) 80%, #fff);
+  --board-cta-fill: var(--brand-navy);
+  --board-cta-fill-ink: #fff;
+  --board-cta-focus: var(--brand-navy);
+  --board-cta-cursor: var(--brand-navy);
+  --board-eyebrow-surface: color-mix(in srgb, #fff 72%, transparent);
+  --board-title: var(--brand-navy);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --cursor-fill: #edf2f4;
+  --cursor-ink: #000;
+  --background: #101214;
+  --header-surface: color-mix(
+    in oklab,
+    var(--foreground) 5%,
+    var(--background)
+  );
+  --foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --eyebrow-background: var(--muted);
+  --hero-illustration-ink: #e3ecee;
+  --hero-illustration-accent: color-mix(
+    in oklab,
+    var(--brand-teal) 86%,
+    var(--foreground)
+  );
+  --hero-illustration-focus: var(--hero-illustration-accent);
+  --border: oklch(1 0 0 / 12%);
+  --hero-action-primary-light: var(--foreground);
+  --hero-action-focus: var(--brand-teal);
+  --board-cta-fill: color-mix(in oklab, var(--brand-teal) 18%, #fff);
+  --board-cta-fill-ink: var(--brand-navy);
+  --board-cta-focus: var(--brand-teal);
+  --board-cta-cursor: var(--brand-teal);
+  --board-eyebrow-surface: color-mix(in srgb, #fff 5%, transparent);
+  --board-title: var(--foreground);
+}
+
+/*
+ * Typography. Components use font-sans / font-display and the text-<role>
+ * utilities; the active language swaps the families and rhythm beneath them.
+ */
+:root {
+  --typeface-geist:
+    "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --typeface-thmanyah-sans:
+    "Thmanyah Sans", "Thmanyah Fallback", "Geist", sans-serif;
+}
+
+:root,
+[lang="en"] {
+  --typeface-sans: var(--typeface-geist);
+  --typeface-display: var(--typeface-geist);
+  --type-display-size: clamp(2.25rem, 11.5vw, 4rem);
+  --type-display-leading: 1.04;
+  --type-display-tracking: -0.04em;
+  --type-display-weight: 600;
+  --type-heading-size: clamp(1.875rem, 3.6vw, 3rem);
+  --type-heading-leading: 1.12;
+  --type-heading-tracking: -0.03em;
+  --type-heading-weight: 600;
+  --type-title-size: 1.25rem;
+  --type-title-leading: 1.3;
+  --type-title-tracking: -0.015em;
+  --type-title-weight: 600;
+  --type-lead-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+  --type-lead-leading: 1.65;
+  --type-lead-tracking: 0em;
+  --type-lead-weight: 400;
+  --type-body-size: 1rem;
+  --type-body-leading: 1.6;
+  --type-body-tracking: 0em;
+  --type-body-weight: 400;
+  --type-nav-size: 0.875rem;
+  --type-nav-leading: 1.4;
+  --type-nav-tracking: 0em;
+  --type-nav-weight: 500;
+  --type-button-size: 0.875rem;
+  --type-button-leading: 1.4;
+  --type-button-tracking: 0em;
+  --type-button-weight: 500;
+  --type-label-size: 0.875rem;
+  --type-label-leading: 1.375;
+  --type-label-tracking: 0em;
+  --type-label-weight: 500;
+  --type-caption-size: 0.75rem;
+  --type-caption-leading: 1.5;
+  --type-caption-tracking: 0em;
+  --type-caption-weight: 400;
+}
+
+[lang="ar"] {
+  --typeface-sans: var(--typeface-thmanyah-sans);
+  --typeface-display: var(--typeface-thmanyah-sans);
+  --type-display-leading: 1.28;
+  --type-display-tracking: 0em;
+  --type-display-weight: 700;
+  --type-heading-leading: 1.38;
+  --type-heading-tracking: 0em;
+  --type-heading-weight: 700;
+  --type-title-leading: 1.55;
+  --type-title-tracking: 0em;
+  --type-title-weight: 700;
+  --type-lead-leading: 1.9;
+  --type-body-leading: 1.85;
+  --type-nav-size: 0.9375rem;
+  --type-nav-leading: 1.6;
+  --type-button-size: 0.9375rem;
+  --type-button-leading: 1.6;
+  --type-label-leading: 1.6;
+  --type-caption-size: 0.8125rem;
+  --type-caption-leading: 1.7;
+  /* The Arabic family has no italic and no 600: never synthesize them. */
+  font-synthesis: none;
+}
+
+/* Layout. The header shell sits inside the viewport by the header inset. */
+:root {
+  --layout-content: 86rem;
+  --layout-header: calc(var(--layout-content) + 4rem);
+  --layout-header-inset: 0.5rem;
+  --layout-gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --type-display-size: clamp(3rem, 5.3vw, 4.75rem);
+    --layout-header-inset: 1rem;
+  }
+}
+
+@theme inline {
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-teal-hover: var(--brand-teal-hover);
+  --color-service-link-border: var(--service-link-border);
+  --color-background: var(--background);
+  --color-header-surface: var(--header-surface);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-eyebrow-background: var(--eyebrow-background);
+  --color-border: var(--border);
+  --color-board-title: var(--board-title);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--typeface-sans);
+  --font-display: var(--typeface-display);
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", monospace;
+
+  --text-display: var(--type-display-size);
+  --text-display--line-height: var(--type-display-leading);
+  --text-display--letter-spacing: var(--type-display-tracking);
+  --text-display--font-weight: var(--type-display-weight);
+  --text-heading: var(--type-heading-size);
+  --text-heading--line-height: var(--type-heading-leading);
+  --text-heading--letter-spacing: var(--type-heading-tracking);
+  --text-heading--font-weight: var(--type-heading-weight);
+  --text-title: var(--type-title-size);
+  --text-title--line-height: var(--type-title-leading);
+  --text-title--letter-spacing: var(--type-title-tracking);
+  --text-title--font-weight: var(--type-title-weight);
+  --text-lead: var(--type-lead-size);
+  --text-lead--line-height: var(--type-lead-leading);
+  --text-lead--letter-spacing: var(--type-lead-tracking);
+  --text-lead--font-weight: var(--type-lead-weight);
+  --text-body: var(--type-body-size);
+  --text-body--line-height: var(--type-body-leading);
+  --text-body--letter-spacing: var(--type-body-tracking);
+  --text-body--font-weight: var(--type-body-weight);
+  --text-nav: var(--type-nav-size);
+  --text-nav--line-height: var(--type-nav-leading);
+  --text-nav--letter-spacing: var(--type-nav-tracking);
+  --text-nav--font-weight: var(--type-nav-weight);
+  --text-button: var(--type-button-size);
+  --text-button--line-height: var(--type-button-leading);
+  --text-button--letter-spacing: var(--type-button-tracking);
+  --text-button--font-weight: var(--type-button-weight);
+  --text-label: var(--type-label-size);
+  --text-label--line-height: var(--type-label-leading);
+  --text-label--letter-spacing: var(--type-label-tracking);
+  --text-label--font-weight: var(--type-label-weight);
+  --text-caption: var(--type-caption-size);
+  --text-caption--line-height: var(--type-caption-leading);
+  --text-caption--letter-spacing: var(--type-caption-tracking);
+  --text-caption--font-weight: var(--type-caption-weight);
+
+  --container-content: var(--layout-content);
+  --container-header: var(--layout-header);
+  --container-prose: 42rem;
+  --spacing-gutter: var(--layout-gutter);
+}

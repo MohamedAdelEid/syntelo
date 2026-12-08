@@ -1,0 +1,430 @@
+[data-system-board] {
+  --syn-ink: var(--hero-illustration-ink);
+  --syn-ground: var(--background);
+  --syn-accent: var(--hero-illustration-accent);
+  --syn-top: 0%;
+  --syn-side: 3.2%;
+  --syn-board-top: 0%;
+  --syn-board-side: 4.5%;
+  --syn-strong: 80%;
+  --syn-mid: 42%;
+  --syn-faint: 24%;
+  --syn-mark: 20%;
+  --syn-label-bg: color-mix(in oklab, var(--syn-ground) 86%, transparent);
+
+  --syn-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --syn-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --syn-enter-delay: 820ms;
+}
+
+.dark [data-system-board] {
+  --syn-top: 5%;
+  --syn-side: 1.6%;
+  --syn-board-top: 2.2%;
+  --syn-board-side: 0.8%;
+  --syn-strong: 70%;
+  --syn-mid: 36%;
+  --syn-faint: 20%;
+  --syn-mark: 17%;
+}
+
+.syn-scene :where(path) {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* ── Surfaces and lines ─────────────────────────────────────────────────── */
+
+.syn-sil {
+  fill: color-mix(in oklab, var(--syn-ink) var(--syn-side), var(--syn-ground));
+  stroke: color-mix(
+    in oklab,
+    var(--syn-ink) var(--syn-strong),
+    var(--syn-ground)
+  );
+  stroke-width: 1px;
+}
+.syn-top {
+  fill: color-mix(in oklab, var(--syn-ink) var(--syn-top), var(--syn-ground));
+  stroke: none;
+}
+.syn-board.syn-sil {
+  fill: color-mix(
+    in oklab,
+    var(--syn-ink) var(--syn-board-side),
+    var(--syn-ground)
+  );
+  stroke: color-mix(in oklab, var(--syn-ink) var(--syn-mid), var(--syn-ground));
+}
+.syn-board-top.syn-top {
+  fill: color-mix(
+    in oklab,
+    var(--syn-ink) var(--syn-board-top),
+    var(--syn-ground)
+  );
+}
+.syn-crease,
+.syn-line {
+  fill: none;
+  stroke: color-mix(in oklab, var(--syn-ink) var(--syn-mid), var(--syn-ground));
+  stroke-width: 0.75px;
+}
+.syn-faint {
+  stroke: color-mix(
+    in oklab,
+    var(--syn-ink) var(--syn-faint),
+    var(--syn-ground)
+  );
+}
+.syn-mark,
+.syn-dim {
+  fill: none;
+  stroke: color-mix(
+    in oklab,
+    var(--syn-ink) var(--syn-mark),
+    var(--syn-ground)
+  );
+  stroke-width: 0.75px;
+}
+.syn-dim {
+  stroke: color-mix(
+    in oklab,
+    var(--syn-ink) var(--syn-faint),
+    var(--syn-ground)
+  );
+}
+.syn-guide,
+.syn-print {
+  fill: none;
+  stroke: color-mix(in oklab, var(--syn-ink) var(--syn-mid), var(--syn-ground));
+  stroke-width: 0.75px;
+  stroke-dasharray: 2 3;
+}
+.syn-print {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.syn-print[data-always] {
+  opacity: 1;
+  stroke: color-mix(
+    in oklab,
+    var(--syn-ink) var(--syn-faint),
+    var(--syn-ground)
+  );
+}
+.syn-source {
+  fill: var(--syn-accent);
+  stroke: none;
+}
+
+/* ── Traces and signals ─────────────────────────────────────────────────── */
+
+.syn-trace {
+  fill: none;
+  stroke: color-mix(
+    in oklab,
+    var(--syn-ink) var(--syn-faint),
+    var(--syn-ground)
+  );
+  stroke-width: 1px;
+}
+.syn-trace-on {
+  fill: none;
+  stroke: var(--syn-accent);
+  stroke-width: 1.25px;
+  /* butt caps: a round cap would leave a dot where the hidden dash ends */
+  stroke-linecap: butt;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  /* the connection retracts quickly when let go */
+  transition: stroke-dashoffset 200ms var(--syn-ease-out);
+}
+.syn-signal {
+  fill: none;
+  stroke: var(--syn-accent);
+  stroke-width: 1.75px;
+  stroke-dasharray: 0 2;
+  opacity: 0;
+}
+.syn-via {
+  fill: var(--syn-ground);
+  stroke: color-mix(in oklab, var(--syn-ink) var(--syn-mid), var(--syn-ground));
+  stroke-width: 0.75px;
+  transition:
+    stroke 600ms ease,
+    fill 600ms ease;
+}
+.syn-via[data-ping] {
+  stroke: var(--syn-accent);
+  fill: color-mix(in oklab, var(--syn-accent) 30%, var(--syn-ground));
+  transition: none;
+}
+
+/* ── Active structure (hover, focus, or tap) ────────────────────────────── */
+
+.syn-mod .syn-sil,
+.syn-mod .syn-crease,
+.syn-mod .syn-top,
+.syn-mod .syn-line {
+  transition:
+    stroke 200ms ease,
+    fill 200ms ease;
+}
+.syn-mod[data-active] .syn-sil {
+  stroke: var(--syn-accent);
+}
+.syn-mod[data-active] .syn-key.syn-top,
+.syn-mod[data-active] .syn-key-fill {
+  fill: color-mix(in oklab, var(--syn-accent) 22%, var(--syn-ground));
+}
+.syn-mod[data-active] .syn-print {
+  opacity: 1;
+}
+.syn-trace-on[data-active] {
+  stroke-dashoffset: 0;
+  /* the connection draws out from the core */
+  transition: stroke-dashoffset 420ms var(--syn-ease-in-out);
+}
+.syn-focus {
+  fill: none;
+  stroke: var(--hero-illustration-focus);
+  stroke-width: 2px;
+  stroke-dasharray: 3 3;
+  opacity: 0;
+}
+.syn-mod[data-focus] .syn-focus {
+  opacity: 1;
+}
+
+/* ── Labels ─────────────────────────────────────────────────────────────── */
+
+.syn-label {
+  position: absolute;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.3em 0.55em;
+  border-radius: 999px;
+  background: var(--syn-label-bg);
+  color: color-mix(in oklab, var(--syn-ink) 88%, var(--syn-ground));
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% calc(-100% + 4px);
+  transition:
+    opacity 160ms ease,
+    translate 200ms var(--syn-ease-out);
+}
+.syn-label-arrow {
+  transition: translate 200ms var(--syn-ease-out);
+}
+.syn-label[data-place="below"] {
+  translate: -50% -4px;
+}
+.syn-label[data-active] {
+  opacity: 1;
+  translate: -50% -100%;
+  pointer-events: auto;
+}
+.syn-label[data-place="below"][data-active] {
+  translate: -50% 0;
+}
+.syn-label[data-active] .syn-label-arrow {
+  translate: 2px 0;
+}
+[dir="rtl"] .syn-label[data-active] .syn-label-arrow {
+  translate: -2px 0;
+}
+
+/* Touch: destinations must be discoverable without hover — labels rest
+   quietly visible, the chosen one takes the accent. */
+@media (hover: none), (pointer: coarse) {
+  .syn-label,
+  .syn-label[data-place="below"] {
+    opacity: 0.92;
+    translate: -50% -100%;
+    pointer-events: auto;
+    min-height: 24px;
+    padding-inline: 0.65em;
+  }
+  .syn-label[data-place="below"] {
+    translate: -50% 0;
+  }
+  [data-label-dot] {
+    background: color-mix(
+      in oklab,
+      var(--syn-ink) var(--syn-mid),
+      var(--syn-ground)
+    );
+  }
+  .syn-label[data-active] [data-label-dot] {
+    background: var(--syn-accent);
+  }
+  [data-system-board][data-enter="run"]:not(:focus-within) .syn-label {
+    animation: syn-fade 400ms var(--syn-ease-out)
+      calc(var(--syn-enter-delay) + 1300ms) both;
+  }
+}
+
+/* ── Entrance: the board, then the blueprint, then the system lands on it ──
+   Lead: the grounded structures (core first, shrinking gaps outward).
+   Support: floating surfaces, a beat later and from higher up.
+   Decoration: marks, connections, vias — fade or draw, never travel.
+   All delays add --syn-enter-offset so the hero copy can go first. */
+
+[data-system-board][data-enter="run"]:not(:focus-within) .syn-e-board {
+  animation: syn-rise 700ms var(--syn-ease-out) var(--syn-enter-delay) both;
+}
+[data-system-board][data-enter="run"]:not(:focus-within) .syn-e-marks {
+  animation: syn-fade 600ms var(--syn-ease-out)
+    calc(var(--syn-enter-delay) + 300ms) both;
+}
+[data-system-board][data-enter="run"]:not(:focus-within) .syn-e-print {
+  animation: syn-blueprint 1100ms var(--syn-ease-out)
+    calc(var(--syn-enter-delay) + 150ms + var(--syn-delay)) both;
+}
+[data-system-board][data-enter="run"]:not(:focus-within)
+  .syn-e-print[data-always] {
+  animation: syn-fade 600ms var(--syn-ease-out)
+    calc(var(--syn-enter-delay) + 150ms + var(--syn-delay)) both;
+}
+[data-system-board][data-enter="run"]:not(:focus-within) .syn-e-layer {
+  animation: syn-land 650ms var(--syn-ease-out)
+    calc(var(--syn-enter-delay) + 300ms + var(--syn-ldelay, 0ms)) both;
+}
+[data-system-board][data-enter="run"]:not(:focus-within) .syn-e-trace {
+  stroke-linecap: butt !important;
+  stroke-dasharray: 1 2;
+  animation: syn-draw 550ms var(--syn-ease-in-out)
+    calc(var(--syn-enter-delay) + 800ms + var(--syn-delay)) both;
+}
+[data-system-board][data-enter="run"]:not(:focus-within) .syn-e-via {
+  animation: syn-fade 350ms var(--syn-ease-out)
+    calc(var(--syn-enter-delay) + 1200ms + var(--syn-delay)) both;
+}
+
+@keyframes syn-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes syn-land {
+  from {
+    opacity: 0;
+    transform: translateY(var(--syn-lrise, -14px));
+  }
+}
+@keyframes syn-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes syn-blueprint {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes syn-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ── Idle: small, out-of-step life (positions are in the engine) ─────────── */
+
+/* The port emits: a ring leaves the source and widens out as the source
+   dims (stepped by the engine's idle tick). */
+.syn-pulse {
+  fill: none;
+  stroke: var(--syn-accent);
+  stroke-width: 0.75px;
+  opacity: 0;
+}
+
+/* Data on the move: a faint stream of points flowing out along each
+   connection, and the registration marks breathing in three interleaved sets.
+   Both are stepped by the engine on its idle tick (≈20fps), which also fades
+   them with the idle state, so they cost no per-frame style work. */
+.syn-flow {
+  fill: none;
+  stroke: color-mix(in oklab, var(--syn-ink) var(--syn-mid), var(--syn-ground));
+  stroke-width: 1.1px;
+  stroke-dasharray: 0 0.05;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  [data-system-board][data-enter="run"]:not(:focus-within)
+    :is(
+      .syn-e-board,
+      .syn-e-marks,
+      .syn-e-layer,
+      .syn-e-via,
+      .syn-e-print,
+      .syn-e-trace,
+      .syn-label
+    ) {
+    animation: none;
+  }
+
+  [data-system-board][data-enter="run"]:not(:focus-within) .syn-e-trace {
+    stroke-dasharray: none;
+  }
+
+  .syn-trace-on,
+  .syn-trace-on[data-active] {
+    transition: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  .syn-trace-on[data-active] {
+    opacity: 1;
+  }
+  .syn-label,
+  .syn-label[data-active] {
+    transition: none;
+    translate: -50% -100%;
+  }
+  .syn-label[data-place="below"],
+  .syn-label[data-place="below"][data-active] {
+    translate: -50% 0;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-system-board] {
+    --syn-ink: CanvasText;
+    --syn-ground: Canvas;
+    --syn-accent: Highlight;
+  }
+
+  .syn-focus {
+    stroke: Highlight;
+  }
+
+  .syn-label {
+    border: 1px solid CanvasText;
+  }
+}

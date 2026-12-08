@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./animations.css";
+@import "../features/home/hero/components/hero-animations.css";
+
+/* The base container uses the site's layout tokens at every breakpoint. */
+@source not inline("container");
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  /* A surface inset from the viewport sets --container-inset to stay aligned. */
+  .container {
+    @apply mx-auto w-full max-w-[calc(var(--layout-content)-2*var(--container-inset,0px))] px-[calc(var(--layout-gutter)-var(--container-inset,0px))];
+  }
+
+  [lang] {
+    font-family: var(--typeface-sans);
+  }
+
+  @media (forced-colors: none) {
+    html {
+      scrollbar-color: var(--scrollbar-thumb) var(--background);
+    }
+
+    /* Use the browser's native controls with a hoverable thumb where supported. */
+    @supports selector(::-webkit-scrollbar-thumb) {
+      html {
+        scrollbar-color: auto;
+      }
+
+      html::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+      }
+
+      html::-webkit-scrollbar-track {
+        background: var(--background);
+      }
+
+      html::-webkit-scrollbar-thumb {
+        border: 2px solid var(--background);
+        border-radius: 999px;
+        background: var(--scrollbar-thumb);
+      }
+
+      html::-webkit-scrollbar-thumb:hover,
+      html::-webkit-scrollbar-thumb:active {
+        background: var(--scrollbar-thumb-hover);
+      }
+    }
+  }
+}
+/* Tracking breaks Arabic letter joining, so it never applies to Arabic. */
+:root:lang(ar),
+:root :lang(ar) {
+  letter-spacing: normal;
+}
+
+@custom-variant cursor-active {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    &:where(html[data-custom-cursor] *) {
+      @slot;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html[data-custom-cursor],
+  html[data-custom-cursor] * {
+    cursor: none !important;
+  }
+}

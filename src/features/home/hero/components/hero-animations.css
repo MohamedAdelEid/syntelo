@@ -1,0 +1,125 @@
+@theme inline {
+  --animate-hero-description-arrive: hero-description-arrive 480ms
+    cubic-bezier(0.22, 1, 0.36, 1) 800ms backwards;
+
+  @keyframes hero-description-arrive {
+    from {
+      opacity: 0.35;
+      transform: translateY(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  --animate-hero-action-arrive: hero-description-arrive 420ms
+    var(--hero-action-ease) 905ms backwards;
+
+  /*
+   * System Board entrance, on the wordmark intro's clock (it clears between
+   * 690 and 930 ms). The headline leads word by word, support follows, and the
+   * accent stroke is drawn last.
+   */
+  --animate-board-eyebrow: board-rise 500ms cubic-bezier(0.23, 1, 0.32, 1) 740ms
+    backwards;
+  --animate-board-word: board-word 720ms cubic-bezier(0.22, 1, 0.36, 1)
+    var(--word-delay) backwards;
+  --animate-board-description: board-rise 600ms cubic-bezier(0.23, 1, 0.32, 1)
+    1060ms backwards;
+  --animate-board-action: board-rise 520ms cubic-bezier(0.23, 1, 0.32, 1)
+    var(--action-delay) backwards;
+  --animate-board-underline: board-draw 520ms cubic-bezier(0.77, 0, 0.175, 1)
+    1480ms backwards;
+
+  @keyframes board-draw {
+    from {
+      clip-path: inset(-50% 100% -50% 0);
+    }
+    to {
+      clip-path: inset(-50% -2% -50% 0);
+    }
+  }
+
+  @keyframes board-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.625rem);
+    }
+  }
+
+  /* The bottom inset cancels the offset, so the mask edge stays on the line. */
+  @keyframes board-word {
+    from {
+      opacity: 0;
+      clip-path: inset(-0.2em -0.1em 0.6em -0.1em);
+      transform: translateY(0.6em);
+    }
+    35% {
+      opacity: 1;
+    }
+    to {
+      clip-path: inset(-0.2em -0.1em -0.3em -0.1em);
+    }
+  }
+
+  --animate-showcase-promote: showcase-promote 660ms
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-showcase-lift: showcase-lift 660ms cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+  --animate-showcase-cycle: showcase-cycle 660ms linear both;
+  --animate-showcase-recede: showcase-recede 660ms step-end both;
+
+  @keyframes showcase-promote {
+    from {
+      transform: var(--showcase-middle);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes showcase-lift {
+    from {
+      transform: var(--showcase-rear);
+    }
+    to {
+      transform: var(--showcase-middle);
+    }
+  }
+
+  @keyframes showcase-cycle {
+    0% {
+      z-index: 30;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    40% {
+      z-index: 30;
+      opacity: 0;
+      transform: translateY(-22%) scale(0.96);
+    }
+    45% {
+      z-index: 5;
+      opacity: 0;
+      transform: translateY(57%) scale(0.72);
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    100% {
+      z-index: 5;
+      opacity: 1;
+      transform: var(--showcase-rear);
+    }
+  }
+
+  @keyframes showcase-recede {
+    0% {
+      filter: none;
+    }
+    45%,
+    100% {
+      filter: blur(var(--showcase-rear-blur));
+    }
+  }
+}
